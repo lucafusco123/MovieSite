@@ -1,0 +1,40 @@
+.toggle-switch{
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    width: 60px;
+    height: 30px;
+}
+
+.toggle-switch input{
+    width: 0;
+    height: 0;
+}
+
+.slider{
+    position: relative;
+    display: block;
+    height: 100%;
+    background-color: gray;
+    border-radius: 34px;
+}
+
+.slider::before{
+    content: '☀️';
+    position: absolute;
+    height: 26px;
+    width: 26px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+input:checked + .slider::before{
+    content: '🌙';
+    transform: translate(30px) ;
+}
+
