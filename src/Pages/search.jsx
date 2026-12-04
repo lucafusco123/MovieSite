@@ -23,9 +23,6 @@ export function Search(){
         
 
     }
-
-
-
   return (
     <>
     <DarkModeToggle isDarkMode={isDarkMode} setDarkMode={setDarkMode} />
