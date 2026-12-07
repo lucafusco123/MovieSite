@@ -2,9 +2,15 @@ import DarkModeToggle from "../Components/DarkModeToggle"
 import '../App.css'
 import '../Components/DarkModeToggle.css'
 import { useState, useEffect } from "react"
+import { SearchBar } from "../Components/SearchBar"
+import { SearchResultsList
 
+
+ } from "../Components/SearchResultsList"
 export function Search(){
   const [isDarkMode, setDarkMode] = useState(localStorage.getItem('isDarkMode') === 'true')
+
+  const [results, setResults] = useState([]);
 
   useEffect(() =>{
     document.body.classList.toggle('dark', isDarkMode);
@@ -12,8 +18,6 @@ export function Search(){
   }, [isDarkMode])
 
 
-
-     
     const [text, setText] = useState("")
     
 
@@ -26,11 +30,12 @@ export function Search(){
   return (
     <>
     <DarkModeToggle isDarkMode={isDarkMode} setDarkMode={setDarkMode} />
-            <h1>Search Page</h1>
-    
-    <input onChange={(e) => handleEvent(e)} placeholder="Enter Movie"/>
-        
-        <p>{text}</p>
+            <h1>Search Movie</h1>
+    <div className="search-bar-container">
+    <SearchBar setResults={setResults} />
+    <SearchResultsList results={results}/>        
+    </div>
+   
 
     </> 
   )

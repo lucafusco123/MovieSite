@@ -29,7 +29,7 @@
     font-size: 16px;
   }
   --text-color: #213547;
-  --page-bg-color: #f1f1f1;
+  --page-bg-color: #d3d3d3;
   --primary-bg-color: #f9f9f9;
   --button-hover-border-color: #646cff
 
@@ -95,7 +95,6 @@ input:focus-visible{
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;

@@ -5,10 +5,6 @@ export function Navbar(){
     <Link to="/">
     <button class="button-1" role="button">Home</button>
     </Link>
-    <Link to="/search">
-    <button class="button-1" role="button">Search</button>
-    </Link>
-
      <Link to="/login">
     <button class="button-1" role="button">Login</button>
     </Link>
