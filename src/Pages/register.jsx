@@ -1,5 +1,6 @@
 import { useState } from "react"
 import '../App.css'
+import axios from "../api/axios";
 
 export function Register(){
         
@@ -19,11 +20,35 @@ export function Register(){
         })
     }
 
+    const handleSubmit = async (e) =>{
+        e.preventDefault()
+
+        //check is passwords are matching
+        if (form.password !== form.confirm_password){
+            alert("Passwords dont match")
+            return;
+        }
+
+        try{
+            const response = await axios.post("/register", {
+                username: form.username,
+                email: form.email,
+                password: form.password
+            })
+        
+            console.log(response.data)
+
+            setSubmitted(true)
+
+        }catch(err){
+            console.log(err)
+        }
+    }
 
     return(
         <div className="signup">
 
-        <form onSubmit={setSubmitted} noValidate className="wrapper">
+        <form onSubmit={handleSubmit} noValidate className="wrapper">
         <h1>Register</h1>
 
             <div className="textfield">
@@ -88,7 +113,7 @@ export function Register(){
 
             </div>
             <br />
-           <button type="Submit" class="button-1">
+           <button type="submit" className="button-1">
             Sign Up
            </button>
         </form>
