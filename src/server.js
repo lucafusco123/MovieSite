@@ -1,10 +1,13 @@
 //express backend
 
+//imports
 import express from "express";
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 import cors from "cors";
 import dotenv from "dotenv";
+import jwt from "jsonwebtoken";
+const JWT_SECRET = 'your-secret-key'
 
 //create a user
 import User from "./Models/User.js";
@@ -70,6 +73,40 @@ app.get("/users", async (req, res) =>{
         console.log(err)
     }
 })
+
+//Login
+
+app.post('/login', async (req, res)=>{
+    try{
+          const {username, password} = req.body;
+    const user = await User.findOne({username})
+    if(!user || !(await bcrypt.compare(password, user.password))){
+        return res.status(401).json({
+            message: 'invalid username or password'
+        });
+    }
+        const token = jwt.sign(
+            {userId: user._id, username: user.username},
+            JWT_SECRET,
+            {expiresIn: '1h'}
+        )
+    res.json({message: "login successful",
+        token,
+        user: {
+            id: user._id,
+            username: user.username,
+            email: user.email
+        }
+    });
+
+    }catch(err){
+        console.log(err)
+    }
+  
+});
+
+
+
 
 app.listen(3500, () =>{
     console.log("App is running on port 3500")

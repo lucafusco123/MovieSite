@@ -38,7 +38,9 @@
   width: 100%;
 
 }
-
+.username{
+  margin-right: auto;
+}
 .signup{
   font-family: "Poppins", sans-serif;
   display: flex;

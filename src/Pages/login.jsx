@@ -1,5 +1,6 @@
 import { useState } from "react"
 import '../App.css'
+import { useNavigate } from "react-router-dom";
 
 export function Login(){
        
@@ -8,6 +9,8 @@ export function Login(){
           password: "",
       })
       
+      const navigate = useNavigate()
+
       const [submitted, setSubmitted] = useState(false)
   
       const handleChange = (e) =>{
@@ -18,13 +21,46 @@ export function Login(){
       }
   
   
+    //Login
+      const handleSubmit = async (e) =>{
+        e.preventDefault()
+           try {
+            const response = await fetch("http://localhost:3500/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(form)
+            });
+            const data = await response.json();
+
+            if (!response.ok){
+                setMessage(data.message)
+                return;
+            }
+
+            //save token
+            localStorage.setItem("token", data.token)
+            localStorage.setItem("username", form.username);
+
+           console.log("Login successful!");
+
+            navigate("/");
+
+            
+        }catch(err){
+            console.log(err)
+        }
+      
+    }
+
   
     return(
         <>
 
           <div className="signup">
 
-        <form onSubmit={setSubmitted} noValidate className="wrapper">
+        <form onSubmit={handleSubmit} noValidate className="wrapper">
         <h1>Login</h1>
 
             <div className="textfield">
