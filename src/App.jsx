@@ -5,6 +5,7 @@ import { Search } from './Pages/search'
 import { Layout } from './Layout'
 import { Register } from './Pages/register'
 import { Login } from './Pages/login'
+import { Protected } from './Components/Protected'
 function App() {
 
   return (
@@ -13,9 +14,13 @@ function App() {
       <Routes>
         <Route element={<Layout/>}>
           <Route path="/" element={<Home/>} />
-          <Route path="/search" element={<Search/>} />
           <Route path="/login" element={<Login/>} />
           <Route path="/register" element={<Register/>} />
+
+        <Route element={<Protected />}>
+        <Route path="/search" element={<Search/>} />
+        
+        </Route>
 
         </Route>
       
