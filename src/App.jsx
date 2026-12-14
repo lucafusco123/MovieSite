@@ -6,6 +6,7 @@ import { Layout } from './Layout'
 import { Register } from './Pages/register'
 import { Login } from './Pages/login'
 import { Protected } from './Components/Protected'
+import MovieDetails from './Pages/MovieDetails'
 function App() {
 
   return (
@@ -19,7 +20,8 @@ function App() {
 
         <Route element={<Protected />}>
         <Route path="/search" element={<Search/>} />
-        
+        <Route path="/user/:id" element={<MovieDetails />} />
+
         </Route>
 
         </Route>
